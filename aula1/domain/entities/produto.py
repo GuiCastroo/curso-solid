@@ -1,17 +1,25 @@
 class Produto:
-    def __init__(self, sku, nome, preco, quantidade):
+    def __init__(self, sku, preco, descricao, qtd_estoque):
         self._sku = sku
-        self._nome = nome
+        self._descricao = descricao
         self._preco = preco
-        self._quantidade = quantidade
+        self._qtd_estoque = qtd_estoque
 
-    def get_sku(self):
-        return self._sku
 
     def get_preco(self):
         return self._preco
 
-    def is_disponivel(self):
-        result = True if self._quantidade > 0 else False
+    def get_estoque(self):
+        if self._qtd_estoque > 0:
+           result = True
+        else:
+            result = False
         return result
 
+    def get_product(self):
+        return {
+            "sku": self._sku,
+            "preco": self._preco,
+            "descricao": self._descricao,
+            "qtd_estoque": self._qtd_estoque,
+        }
